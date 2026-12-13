@@ -54,7 +54,7 @@ public class TrainingLog {
     }
 
     public void addWorkout(Workout workout) {
-        if(workout != null) {
+        if (workout != null) {
             workouts.add(workout);
         }
     }
@@ -93,33 +93,43 @@ public class TrainingLog {
 
         Workout longest = workouts.get(0);
 
-        for(Workout workout : workouts) {
-            if(workout.getDistanceKm() > longest.getDistanceKm()) {
+        for (Workout workout : workouts) {
+            if (workout.getDistanceKm() > longest.getDistanceKm()) {
                 longest = workout;
             }
         }
         return longest;
     }
 
-    public void printInfo() {
-        System.out.println("Назва: " + title);
-        System.out.println("Вид спорту: " + sport.getTitle());
-        System.out.println("Спортсмен: ");
-        athlete.printInfo();
-        System.out.println("Тренування: ");
-        if(workouts.isEmpty()) {
-            System.out.println("Тренувань немає");
-        } else {
-            for(int i = 0; i < workouts.size(); i++) {
-                System.out.println("Кількість тренувань: " + (i + 1));
-                workouts.get(i).printInfo();
-            }
-        }
+    public String getShortInfo() {
+        return String.format("%s: %s %s, %s, вага: %.1f кгб спорт: %s, тренувань: %d, середня швидкість: %.2f км, " +
+                        "загальна відстань: %.2f км",
+                title, athlete.getName(), athlete.getSurname(), athlete.getBirthdate(), athlete.getWeightKg(),
+                sport.getTitle(), workouts.size(), getAverageSpeed(), getTotalDistance());
     }
 
     public void printShortInto() {
-        System.out.println(title + ": " + athlete.getName() + " " + athlete.getSurname() + " " + sport.getTitle() + " "
-        + workouts.size() + " " + String.format("%.2f", getTotalDistance()) + " " +
-                String.format("%.2f", getAverageSpeed()));
+        System.out.println(getShortInfo());
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder result = new StringBuilder();
+
+        result.append("Назва: ").append(title).append("\n");
+        result.append("Спорт: ").append(sport.getTitle()).append("\n");
+        result.append("Спортсмен: ").append(athlete).append("\n");
+
+        if (workouts.isEmpty()) {
+            result.append("Пусто");
+        } else {
+            result.append("Тренування: ");
+        }
+
+        for (Workout workout : workouts) {
+            result.append(workout);
+        }
+        return result.toString();
     }
 }
+

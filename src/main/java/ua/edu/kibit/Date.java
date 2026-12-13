@@ -1,20 +1,21 @@
 package ua.edu.kibit;
 
+import static java.lang.String.format;
+
 public class Date {
     private int day;
     private int month;
     private int year;
 
     public Date(int day, int month, int year) {
-        this.day = 1;
-        this.month = 1;
-        this.year = 2000;
+        this();
+        setDate(day, month, year);
     }
 
     public void setDate(int day, int month, int year) {
-        this.day = 1;
-        this.month = 1;
-        this.year = 2000;
+        setDay(day);
+        setMonth(month);
+        setYear(year);
     }
 
     public void setDay(int day) {
@@ -59,11 +60,12 @@ public class Date {
         return year;
     }
 
-    public String format() {
-        return String.format("%02d.%02d.%04d", day, month, year);
+    @Override
+    public String toString() {
+        return format();
     }
 
-    public void printInfo() {
-        System.out.println(format());
+    private String format() {
+        return String.format("%02d.%02d.%04d", day, month, year);
     }
 }

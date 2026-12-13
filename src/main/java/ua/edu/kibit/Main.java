@@ -1,5 +1,8 @@
 package ua.edu.kibit;
 
+import java.util.ArrayList;
+import java.util.Collection;
+
 public class Main {
     public static void main(String[] args) {
         Athlete athlete1 = new Athlete("Кіра", "Коваль", 65.5, new Date(15, 12, 2002));
@@ -8,7 +11,7 @@ public class Main {
 
         log1.addWorkout(new Workout(5, 20, new Date(1, 1, 2026)));
         log1.addWorkout(new Workout(1, 33, new Date(1, 2, 2026)));
-        log1.addWorkout(new Workout(10, 55, new Date(4,11,2026)));
+        log1.addWorkout(new Workout(10, 55, new Date(4, 11, 2026)));
         log1.addWorkout(new Workout(7, 26, new Date(15, 8, 2026)));
 
         TrainingLog log2 = new TrainingLog();
@@ -31,15 +34,15 @@ public class Main {
         TrainingLog log3 = new TrainingLog();
 
         System.out.println("\n Перший щоденник: ");
-        log1.printInfo();
+        System.out.println(log1);
         log1.printShortInto();
 
         System.out.println("\n Другий щоденник: ");
-        log2.printInfo();
+        System.out.println(log2);
         log2.printShortInto();
 
         System.out.println("\n Третій щоденник: ");
-        log3.printInfo();
+        System.out.println(log3);
         log3.printShortInto();
 
         System.out.println("\n Ім'я: " + log1.getAthlete().getSurname());
@@ -56,7 +59,6 @@ public class Main {
         log1.getAthlete().getBirthdate().setDay(5);
         log1.getAthlete().getBirthdate().setMonth(2);
         log1.getAthlete().getBirthdate().setYear(2001);
-        log1.printInfo();
 
         Date date = new Date(2, 4, 2024);
         Athlete athlete = new Athlete();
@@ -65,7 +67,7 @@ public class Main {
 
         Workout longest = log1.findLongestWorkout();
 
-        if(longest != null) {
+        if (longest != null) {
             System.out.println("Найдовше тренування: " + longest.getDistanceKm());
         } else {
             System.out.println("Тренувань немає");
@@ -73,8 +75,34 @@ public class Main {
 
         Workout empty = log3.findLongestWorkout();
 
-        if(empty == null) {
+        if (empty == null) {
             System.out.println("Тренувань немає");
         }
+
+        Workout w = new WarmupWorkout(12, 75, new Date(7, 3, 2026), 3);
+
+        System.out.println("\n Змінна батьківського типу:");
+        System.out.println(w.getCountedDistance());
+        System.out.println(w);
+
+        System.out.println("\n Сеттери");
+
+        WarmupWorkout warmupWorkout = new WarmupWorkout();
+        warmupWorkout.setWarmupKm(3);
+
+        IntervalWorkout intervalWorkout = new IntervalWorkout();
+        intervalWorkout.setRestKm(2);
+
+        System.out.println("\n пошук найкращого елементу");
+
+        Workout longestWorkout = log1.findLongestWorkout();
+
+        if (longest == null) {
+            System.out.println("Тренувань немає");
+        } else {
+            System.out.println(longestWorkout);
+            System.out.println("Найдовша відстань: " + longestWorkout.getCountedDistance() + "км");
+        }
     }
-}
+        }
+

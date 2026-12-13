@@ -17,6 +17,11 @@ public class Workout {
         this.birthDate = birthDate;
     }
 
+    public Workout(double distanceKm, int durationMinutes) {
+        this.distanceKm = distanceKm;
+        this.durationMinutes = durationMinutes;
+    }
+
     public double getDistanceKm() {
         return distanceKm;
     }
@@ -49,9 +54,13 @@ public class Workout {
         this.birthDate = birthDate;
     }
 
-    public void printInfo() {
-        System.out.println("Відстань: " + distanceKm);
-        System.out.println("Тривалість: " + durationMinutes);
-        System.out.println("Дата: " + birthDate);
+    public double getCountedDistance() {
+        return distanceKm;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Відстань: %.2f км, тривалість: %d, найкраща відстань: %.2f км, дата: %s",
+                distanceKm, durationMinutes, getCountedDistance(), birthDate);
     }
 }
